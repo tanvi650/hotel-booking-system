@@ -14,8 +14,13 @@ except ImportError:
     razorpay = None
 
 load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = os.getenv('SECRET_KEY', 'change-this-secret-key')
+
+app.secret_key = os.getenv('SECRET_KEY')
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is missing from environment variables")
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE='Lax',
@@ -657,5 +662,5 @@ def mysql_error(e):
     return render_template('error.html', message='MySQL connection/database error. Check README setup steps.', detail=str(e)),500
 
 
-if __name__=='__main__':
-    app.run(debug=True)
+if __name__ == '__main__':
+    app.run(debug=False)
