@@ -1,0 +1,1 @@
+{% extends 'admin/base_admin.html' %}{% block content %}<section class="section"><h1>Customers</h1><div class="tablewrap"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr>{% for c in customers %}<tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.created_at }}</td></tr>{% endfor %}</table></div></section>{% endblock %}

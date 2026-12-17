@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="section"><h1>Offers & Deals</h1><div class="grid three">{% for o in offers %}<div class="card offer"><span>{{ o.discount_percent }}% OFF</span><h2>{{ o.title }}</h2><p>{{ o.description }}</p><p>Valid: {{ o.start_date }} to {{ o.end_date }}</p><b>Use code: {{ o.code }}</b></div>{% endfor %}</div></section>{% endblock %}

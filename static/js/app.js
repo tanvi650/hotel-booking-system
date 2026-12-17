@@ -1,0 +1,1 @@
+const today=new Date().toISOString().split('T')[0];document.querySelectorAll('input[type=date]').forEach(x=>{if(!x.min)x.min=today});document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',()=>{const b=f.querySelector('button[type=submit],button');if(b&&f.method.toLowerCase()!=='get'){b.disabled=true;setTimeout(()=>b.disabled=false,4000)}}));
